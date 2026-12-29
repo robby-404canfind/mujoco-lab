@@ -8,10 +8,10 @@ let pending = null, timer = 0, previous = null, busy = false;
 function toggle(running) {
   playing = running;
   clearTimeout(timer);
-  $("play").textContent = playing ? "Ⅱ 정지" : "▶ 재생";
+  $("play").textContent = playing ? "Ⅱ Pause" : "▶ Play";
 }
 
-function busyState(state, text = "시뮬레이션을 계산하고 있습니다…") {
+function busyState(state, text = "Running the simulation…") {
   $("loading").textContent = text;
   $("loading").hidden = !state;
   for (const b of document.querySelectorAll(".transport button, #angle, .presets button")) {
@@ -22,9 +22,9 @@ function busyState(state, text = "시뮬레이션을 계산하고 있습니다�
 function metrics(info) {
   $("clock").textContent = fmt(info.t, "s");
   const rows = [
-    ["실제 각도", fmt(info.q, "rad", 3)],
-    ["각속도", fmt(info.v, "rad/s")],
-    ["목표 − 실제", fmt(target - info.q, "rad", 3)],
+    ["Actual angle", fmt(info.q, "rad", 3)],
+    ["Angular velocity", fmt(info.v, "rad/s")],
+    ["Target − actual", fmt(target - info.q, "rad", 3)],
   ];
   $("values").replaceChildren();
   for (const [label, value] of rows) {
@@ -56,7 +56,7 @@ async function request(extra = {}) {
     const response = await fetch("/frame", {
       method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(packet)
     });
-    if (!response.ok) throw Error((await response.json()).error || "설정을 확인하세요.");
+    if (!response.ok) throw Error((await response.json()).error || "Check the settings.");
     const data = JSON.parse(response.headers.get("X-Lab"));
     const url = URL.createObjectURL(await response.blob());
     $("frame").src = url;
@@ -70,7 +70,7 @@ async function request(extra = {}) {
   } catch (error) {
     toggle(false);
     remaining = 0;
-    busyState(true, error.message + "  첫 관절을 다시 선택해 주세요.");
+    busyState(true, error.message + "  Select the first joint again.");
   } finally {
     busy = false;
     if (pending) {
@@ -161,7 +161,7 @@ $("view").onlostpointercapture = () => drag = null;
 async function start() {
   busyState(true);
   const config = await (await fetch("/config")).json();
-  $("env").textContent = "컨테이너 " + config.system + " · " + config.machine + " · MuJoCo " + config.version;
+  $("env").textContent = "Container " + config.system + " · " + config.machine + " · MuJoCo " + config.version;
   reset(true);
 }
-start().catch(() => busyState(true, "터미널에서 docker compose up -d를 실행하고 브라우저를 새로고침하세요."));
+start().catch(() => busyState(true, "Run docker compose up -d in the terminal and reload."));

@@ -1,4 +1,4 @@
-"""Ch02-03. 완성 예제. 각 실행을 같은 초기 상태에서 시작합니다."""
+"""Ch02-03. Start both trials from the same state."""
 
 import csv
 import math
@@ -27,9 +27,9 @@ def main():
         print(f"target {target:+.2f} rad, time {time_s:.3f} s, "
               f"actual {actual:+.4f} rad, error {error:.4f} rad")
         if not math.isclose(time_s, 1.0, abs_tol=1e-9):
-            raise ValueError("각 실행은 1초입니다. 초기화 위치와 스텝 수를 확인하세요.")
+            raise ValueError("Each run should take one simulated second. Check the reset and the step count.")
         if not math.isfinite(error) or error > 0.01:
-            raise ValueError("목표 각도와 실제 각도의 차이가 0.01 rad를 넘었습니다.")
+            raise ValueError("The angle is more than 0.01 rad from the target.")
         rows.append((f"{target:.2f}", f"{time_s:.3f}", f"{actual:.4f}", f"{error:.4f}"))
 
     output = Path("/runs/trials.csv")

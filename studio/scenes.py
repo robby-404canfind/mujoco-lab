@@ -1,4 +1,4 @@
-"""첫 관절과 눈금판을 그립니다. 브라우저용 모델만 배경과 장식을 더합니다."""
+"""Add the dial and the background to the browser model only."""
 
 import io
 import math

@@ -12,8 +12,8 @@ async function loadResults() {
     if (!response.ok) throw new Error();
     const groups = await response.json();
     results.replaceChildren();
-    notice.textContent = groups.length ? "최근 실습부터 표시합니다. 그림을 누르면 원본이 열립니다." :
-      "아직 저장된 그림이 없습니다. 첫 실습에서 두 링크를 조립한 후 터미널에서 아래 명령을 실행하세요.";
+    notice.textContent = groups.length ? "Most recent first. Click an image to open it at full size." :
+      "No images yet. Assemble the two links in Part 2, then run this command.";
     if (!groups.length) {
       results.append(make("pre","docker compose exec lab python part02/check.py links"));
     }
@@ -38,7 +38,7 @@ async function loadResults() {
       results.append(section);
     }
   } catch {
-    notice.textContent = "결과를 불러올 수 없습니다. docker compose ps로 lab의 상태를 확인하세요.";
+    notice.textContent = "Check the lab service with docker compose ps.";
   }
 }
 document.querySelector("#refresh").addEventListener("click",loadResults);

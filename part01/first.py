@@ -1,4 +1,4 @@
-"""Ch02-01. 어깨 관절을 1초 동안 움직이고 처음 상태로 돌아갑니다."""
+"""Ch02-01. Move the shoulder for one second, then reset."""
 
 from pathlib import Path
 
@@ -16,4 +16,4 @@ mj.mj_resetData(model, data)
 print(f"target 0.60 rad, actual {angle:.4f}, reset {data.qpos[0]:.4f}")
 
 if abs(angle - 0.60) > 0.01 or data.qpos[0] != 0.0:
-    raise RuntimeError("목표 각도와 초기화 결과를 확인하세요.")
+    raise RuntimeError("Check the target and the reset angle.")

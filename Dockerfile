@@ -1,6 +1,6 @@
 FROM ubuntu:24.04
 
-# Python, 가상환경, HTTPS 인증서와 화면을 그리는 Mesa 라이브러리
+# Python, venv, CA certificates and Mesa rendering libraries
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 python3-venv ca-certificates curl \
     libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri \
@@ -13,7 +13,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN python -m pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements.txt \
     && python -m pip check
 
-# 모니터가 없는 컨테이너 안에서 그린 그림을 브라우저에 보냅니다.
+# Render offscreen and send the frames to the browser.
 ENV MUJOCO_GL=egl EGL_PLATFORM=surfaceless PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp
 RUN mkdir -p /runs && chown 1000:1000 /runs
 WORKDIR /lab

@@ -81,10 +81,10 @@ class Handler(BaseHTTPRequestHandler):
             info,image = worker.submit(lab.frame,req).result()
         except (KeyError, TypeError, ValueError, OverflowError):
             traceback.print_exc()
-            return self.reply({"error":"part01/models/first.xml과 관절 설정을 확인한 뒤 새로고침하세요."},status=400)
+            return self.reply({"error":"Check the joint in part01/models/first.xml, then reload."},status=400)
         except Exception:
             traceback.print_exc()
-            return self.reply({"error":"계산 중 오류가 발생했습니다. docker compose logs lab 에서 원인을 확인하세요."},status=500)
+            return self.reply({"error":"Run docker compose logs lab for details."},status=500)
         return self.reply(image, "image/jpeg", info=info)
 
 
