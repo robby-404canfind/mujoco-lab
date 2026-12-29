@@ -9,9 +9,11 @@ from urllib.parse import urlsplit
 
 import mujoco as mj
 from scenes import Lab
+import gallery
 
 UI = Path(__file__).resolve().parent
-FILES = {"/":("index.html","text/html"),"/ui.js":("ui.js","text/javascript"),
+FILES = {"/part02/":("gallery.html","text/html"),"/part02":("gallery.html","text/html"),
+         "/gallery.js":("gallery.js","text/javascript"),"/":("index.html","text/html"),"/ui.js":("ui.js","text/javascript"),
          "/style.css":("style.css","text/css")}
 lab = Lab()
 # All MuJoCo OpenGL context operations must use the same thread.
@@ -52,6 +54,13 @@ class Handler(BaseHTTPRequestHandler):
         if path in FILES:
             file, mime = FILES[path]
             return self.reply((UI/file).read_bytes(),mime+"; charset=utf-8")
+        if path == "/part02/index.json":
+            return self.reply(gallery.overview())
+        if path.startswith("/part02/"):
+            name = path.removeprefix("/part02/")
+            if gallery.valid(name):
+                return self.reply((gallery.RESULTS / name).read_bytes(), "image/png")
+            return self.reply({}, status=404)
         if path == "/health":
             return self.reply({"ok":True})
         if path == "/config":
@@ -72,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
             info,image = worker.submit(lab.frame,req).result()
         except (KeyError, TypeError, ValueError, OverflowError):
             traceback.print_exc()
-            return self.reply({"error":"models/first.xml과 관절 설정을 확인한 뒤 새로고침하세요."},status=400)
+            return self.reply({"error":"part01/models/first.xml과 관절 설정을 확인한 뒤 새로고침하세요."},status=400)
         except Exception:
             traceback.print_exc()
             return self.reply({"error":"계산 중 오류가 발생했습니다. docker compose logs lab 에서 원인을 확인하세요."},status=500)

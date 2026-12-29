@@ -1,0 +1,58 @@
+<mujoco model="SCARA contact">
+  <compiler angle="radian" meshdir="../parts"/>
+  <include file="../scene/stage.xml"/>
+  <asset>
+    <mesh name="proximal" file="proximal.stl" scale=".001 .001 .001"/>
+    <mesh name="distal" file="distal.stl" scale=".001 .001 .001"/>
+    <mesh name="head" file="head.stl" scale=".001 .001 .001"/>
+    <mesh name="guard" file="guard.stl" scale=".001 .001 .001"/>
+  </asset>
+  <worldbody>
+    <body name="arm" pos="-.260 0 .265">
+      <joint name="shoulder" type="hinge" axis="0 0 1"/>
+      <geom type="box" pos=".125 0 0" size=".147 .037 .019" mass=".85" group="3" material="teal"/>
+      <geom class="cover" name="upper_shell" type="mesh" mesh="proximal" pos=".125 0 0" material="white"/>
+      <include file="../scene/shoulder-cap.xml"/>
+      <body name="link2" pos=".250 0 .043">
+        <joint name="elbow" type="hinge" axis="0 0 1"/>
+        <geom type="box" pos=".100 0 0" size=".119 .035 .020" mass=".55" group="3" material="teal"/>
+        <geom class="cover" name="lower_shell" type="mesh" mesh="distal" pos=".100 0 0" material="white"/>
+        <include file="../scene/elbow-cap.xml"/>
+        <body name="wrist" pos=".200 0 -.143">
+          <joint name="z" type="slide" axis="0 0 1" range="-.12 .005"/>
+          <joint name="w" type="hinge" axis="0 0 1"/>
+          <include file="../scene/cad-tool.xml"/>
+          <site name="tcp" pos="0 0 -.041" size=".006" material="orange"/>
+          <!-- U자 외장의 빈 공간과 질량을 확인합니다. -->
+          <geom name="guard_shell" type="mesh" mesh="guard" group="2" material="teal"/>
+          <body name="left" pos="0 .046 -.041">
+            <joint name="L" type="slide" axis="0 -1 0" range="0 .035"/>
+            <geom name="padL" type="box" size=".016 .006 .018" density="0" group="3" material="dark"/>
+            <geom class="cover" type="box" size=".016 .006 .018" material="dark"/>
+            <inertial pos="0 0 0" mass=".040" diaginertia=".000005 .000008 .000004"/>
+            <geom class="cover" type="box" pos="0 .006 .004" size=".015 .004 .021" material="silver"/>
+          </body>
+          <body name="right" pos="0 -.046 -.041">
+            <joint name="R" type="slide" axis="0 1 0" range="0 .035"/>
+            <geom name="padR" type="box" size=".016 .006 .018" density="0" group="3" material="dark"/>
+            <geom class="cover" type="box" size=".016 .006 .018" material="dark"/>
+            <inertial pos="0 0 0" mass=".040" diaginertia=".000005 .000008 .000004"/>
+            <geom class="cover" type="box" pos="0 -.006 .004" size=".015 .004 .021" material="silver"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="piece" pos=".190 0 .124">
+      <freejoint/>
+      <geom name="payload" type="box" size=".023 .020 .020" mass=".100" material="orange"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="shoulder" kp="350" kv="16"/>
+    <position joint="elbow" kp="150" kv="6"/>
+    <position joint="z" kp="7000" kv="110"/>
+    <position joint="w" kp="20" kv="1"/>
+    <position joint="L" kp="1400" kv="13" forcerange="-3 3"/>
+    <position joint="R" kp="1400" kv="13" forcerange="-3 3"/>
+  </actuator>
+</mujoco>

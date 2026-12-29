@@ -161,7 +161,7 @@ $("view").onlostpointercapture = () => drag = null;
 async function start() {
   busyState(true);
   const config = await (await fetch("/config")).json();
-  $("env").textContent = config.system + " · " + config.machine + " · MuJoCo " + config.version;
+  $("env").textContent = "컨테이너 " + config.system + " · " + config.machine + " · MuJoCo " + config.version;
   reset(true);
 }
 start().catch(() => busyState(true, "터미널에서 docker compose up -d를 실행하고 브라우저를 새로고침하세요."));

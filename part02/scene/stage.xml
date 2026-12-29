@@ -1,0 +1,39 @@
+<mujocoinclude>
+  <!-- 모든 길이는 m, 각도는 rad입니다. group 2는 외장, group 3은 충돌 형상입니다. -->
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="20"/>
+  <statistic center="-0.06 0 0.16" extent="1"/>
+  <visual>
+    <global offwidth="1200" offheight="800" fovy="34"/>
+    <map znear="0.002"/>
+    <quality shadowsize="2048" offsamples="4"/>
+    <headlight ambient=".40 .43 .48" diffuse=".38 .39 .40" specular=".22 .22 .24"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".13 .21 .30" rgb2=".39 .50 .60" width="256" height="1536"/>
+    <material name="dark" rgba=".075 .125 .185 1"/>
+    <material name="teal" rgba=".015 .62 .58 1"/>
+    <material name="blue" rgba=".035 .27 .64 1"/>
+    <material name="white" rgba=".87 .93 .98 1"/>
+    <material name="silver" rgba=".51 .63 .73 1"/>
+    <material name="orange" rgba="1 .32 .018 1"/>
+    <texture name="plate" type="2d" builtin="checker" mark="edge" width="512" height="512"
+             rgb1=".135 .195 .26" rgb2=".135 .195 .26" markrgb=".27 .36 .43"/>
+    <material name="grid" texture="plate" texuniform="true" texrepeat="10 10" specular="0"/>
+  </asset>
+  <default>
+    <joint damping=".10" armature=".005"/>
+    <geom friction=".65 .002 .0001" solref=".005 1"/>
+    <default class="cover">
+      <geom group="2" contype="0" conaffinity="0" density="0"/>
+    </default>
+  </default>
+  <worldbody>
+    <light type="directional" pos=".5 -.4 1" dir="-.45 .25 -1" diffuse=".58 .54 .48"/>
+    <light type="directional" pos="-.8 .7 1" dir=".5 -.4 -1" diffuse=".18 .24 .3" castshadow="false"/>
+    <geom type="plane" size="0 0 .1" material="grid" class="cover" group="1"/>
+    <geom type="box" size=".086 .078 .009" pos="-.26 0 .009" material="dark" class="cover"/>
+    <geom type="cylinder" size=".056 .102" pos="-.26 0 .12" material="white" class="cover"/>
+    <geom type="cylinder" size=".061 .009" pos="-.26 0 .231" material="dark" class="cover"/>
+    <geom type="cylinder" size=".056 .003" pos="-.26 0 .243" material="teal" class="cover"/>
+  </worldbody>
+</mujocoinclude>

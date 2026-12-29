@@ -1,0 +1,15 @@
+<mujoco model="SCARA links">
+  <compiler angle="radian"/>
+  <include file="../scene/stage.xml"/>
+  <worldbody>
+    <body name="arm" pos="-.260 0 .265">
+      <joint name="shoulder" type="hinge" axis="0 0 1"/>
+      <include file="../scene/first-link.xml"/>
+      <body name="link2" pos=".250 0 .043">
+        <joint name="elbow" type="hinge" axis="0 0 1"/>
+        <include file="../scene/second-link.xml"/>
+        <site name="tcp" pos=".200 0 0" size=".026" material="orange"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

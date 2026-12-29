@@ -1,4 +1,4 @@
-name: mujoco-part1
+name: mujoco-lab
 services:
   lab:
     build: .

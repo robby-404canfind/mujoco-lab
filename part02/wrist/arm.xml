@@ -1,0 +1,27 @@
+<mujoco model="SCARA wrist">
+  <compiler angle="radian"/>
+  <include file="../scene/stage.xml"/>
+  <worldbody>
+    <body name="arm" pos="-.260 0 .265">
+      <joint name="shoulder" type="hinge" axis="0 0 1"/>
+      <include file="../scene/first-link.xml"/>
+      <body name="link2" pos=".250 0 .043">
+        <joint name="elbow" type="hinge" axis="0 0 1"/>
+        <include file="../scene/second-link.xml"/>
+        <body name="wrist" pos=".200 0 -.143">
+          <!-- TODO 1. z축 방향 승강 조인트와 손목 회전 조인트를 추가하세요. -->
+          <include file="../scene/tool.xml"/>
+          <site name="tcp" pos="0 0 -.041" size=".006" material="orange"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="shoulder" kp="350" kv="16"/>
+    <position joint="elbow" kp="150" kv="6"/>
+    <!-- TODO 2. 두 조인트를 만든 다음 아래 두 줄의 주석을 푸세요.
+    <position joint="z" kp="7000" kv="110"/>
+    <position joint="w" kp="20" kv="1"/>
+    -->
+  </actuator>
+</mujoco>

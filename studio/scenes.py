@@ -31,7 +31,7 @@ def decorate(root, plane):
 
 def axis_model():
     # Preserve the source joint, inertia, actuator, and contacts. Add only visual details.
-    root = ET.parse(ROOT / "models/first.xml").getroot()
+    root = ET.parse(ROOT / "part01/models/first.xml").getroot()
     world = root.find("worldbody")
     body = world.find("body")
     def visual(parent, kind, pos, size, color, **attrs):

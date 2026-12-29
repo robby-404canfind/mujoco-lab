@@ -1,0 +1,11 @@
+<mujoco model="SCARA links">
+  <compiler angle="radian"/>
+  <include file="../scene/stage.xml"/>
+  <worldbody>
+    <body name="arm" pos="-.260 0 .265">
+      <joint name="shoulder" type="hinge" axis="0 0 1"/>
+      <include file="../scene/first-link.xml"/>
+      <!-- TODO 이곳에 link2를 넣습니다. 형상은 ../scene/second-link.xml에 있습니다. -->
+    </body>
+  </worldbody>
+</mujoco>

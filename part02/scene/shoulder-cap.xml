@@ -1,0 +1,7 @@
+<mujocoinclude>
+  <geom class="cover" type="cylinder" size=".037 .010" pos="0 0 .025" material="silver"/>
+  <geom class="cover" type="cylinder" size=".032 .002" pos="0 0 .036" material="dark"/>
+  <geom class="cover" type="cylinder" size=".018 .002" pos="0 0 .040" material="teal"/>
+  <geom class="cover" type="box" size=".074 .001 .006" pos=".125 -.041 .002" material="blue"/>
+  <geom class="cover" type="cylinder" size=".039 .003" pos=".25 0 .020" material="dark"/>
+</mujocoinclude>

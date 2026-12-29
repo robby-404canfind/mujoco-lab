@@ -7,10 +7,10 @@ import unittest
 
 import mujoco as mj
 
-from solutions.repeat import run_trial
+from part01.solutions.repeat import run_trial
 from studio.scenes import axis_model
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "part01"
 
 
 class FirstJointTest(unittest.TestCase):
