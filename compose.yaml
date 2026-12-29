@@ -1,0 +1,21 @@
+name: mujoco-part1
+services:
+  lab:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - .:/lab:ro
+      - runs:/runs
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8765/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+volumes:
+  runs:
