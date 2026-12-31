@@ -69,7 +69,7 @@ function replay(data,offset=0){
  btn(side,"End",()=>{pause();show(last)});
  let last;
  function pause(){playing=false;play.textContent="Play";cancelAnimationFrame(timer)}
- function tick(t){if(!playing)return;let n=Math.min(last,Math.floor((t-start)/40));if(n!==count)show(n);if(n>=last)pause();else timer=requestAnimationFrame(tick)}
+ function tick(t){if(!playing)return;let n=Math.max(0,Math.min(last,Math.floor((t-start)/40)));if(n!==count)show(n);if(n>=last)pause();else timer=requestAnimationFrame(tick)}
  bar.oninput=()=>{pause();show(+bar.value)};
  function reset(){
   last=Math.max(...rows.map(x=>x.frames.length))-1;bar.max=last;

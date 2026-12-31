@@ -9,7 +9,7 @@ Start with one joint. Set its target, watch it move, then open the model and run
 On Ubuntu 26.04 LTS, follow the [Docker installation steps](docs/ubuntu.md). Run the following commands from a folder where you want to keep your work.
 
 ```bash
-git clone --branch en-v1.4.0 https://github.com/robby-404canfind/mujoco-lab.git mujoco-gait
+git clone --branch en-v1.4.1 https://github.com/robby-404canfind/mujoco-lab.git mujoco-gait
 cd mujoco-gait
 docker compose up -d --build
 docker compose ps
