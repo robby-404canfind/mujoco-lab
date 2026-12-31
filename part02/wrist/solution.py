@@ -1,4 +1,4 @@
-"""손목의 방향을 일정하게 유지하는 네 축의 목표를 정합니다."""
+"""Choose four targets that keep the tool heading fixed."""
 
 
 def targets(shoulder, elbow, height):

@@ -1,5 +1,5 @@
 #!/bin/sh
-# 임시 컨테이너 안에서만 실행합니다. 일반 실습 이미지에는 CAD 도구를 넣지 않습니다.
+# Use a temporary container to keep CAD libraries out of the regular lab.
 set -eu
 python -m venv /tmp/cad
 /tmp/cad/bin/python -m pip install --no-cache-dir cadquery==2.8.0

@@ -1,4 +1,4 @@
-"""Part 2 독립 정답과 오류 예제 검사. 학생이 수정 중인 파일은 읽지 않습니다."""
+"""Part 2 checks using the supplied references."""
 
 import math
 from pathlib import Path
@@ -119,7 +119,7 @@ class Part2Test(unittest.TestCase):
                                  ("contact", "payload touches guard_shell")]:
                 with self.subTest(lesson=name):
                     msg = self.run_check(name, "--fault", work)
-                    self.assertIn("오류 재현", msg)
+                    self.assertIn("Fault reproduced", msg)
                     self.assertIn(detail, msg)
                     self.assertNotIn("PASS", msg)
 

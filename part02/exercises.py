@@ -1,4 +1,4 @@
-"""수업에서 사용할 동작과 검사 기준입니다. 모델은 각 강의 하위 폴더에 있습니다."""
+"""Motions and checks for each exercise. Each folder has its own model."""
 
 from math import atan2, pi
 import runpy
@@ -24,7 +24,7 @@ def same(numbers, reference, tolerance=1e-6):
 
 
 def values(numbers):
-    # 작은 반올림 오차가 -0.0000으로 표시되지 않게 합니다.
+    # Avoid displaying a tiny rounding error as -0.0000.
     return "(" + ", ".join(f"{v + 0.0:.4f}" if abs(v) >= 0.00005 else "0.0000"
                           for v in numbers) + ")"
 
@@ -34,16 +34,16 @@ def links(model, source, pictures):
     if model.njnt < 2:
         mj.mj_forward(model, data)
         pictures.save("start", data)
-        raise ExerciseError("arm 안에 link2와 elbow를 추가한 뒤 tcp를 붙이세요.")
+        raise ExerciseError("Add link2 and elbow inside arm, then attach tcp.")
 
-    require(model.njnt == 2 and model.nsite == 1, "어깨와 팔꿈치 두 관절, tcp 한 개가 필요합니다.")
+    require(model.njnt == 2 and model.nsite == 1, "The model needs two hinges and one tool site.")
     require(model.body("link2").parentid[0] == model.body("arm").id,
-            "link2의 부모는 arm입니다. </body> 위치를 확인하세요.")
-    require(model.site("tcp").bodyid[0] == model.body("link2").id, "tcp는 link2 안에 둡니다.")
+            "Nest link2 inside arm. Check the closing body tag.")
+    require(model.site("tcp").bodyid[0] == model.body("link2").id, "Place tcp inside link2.")
     require(np.all(model.jnt_type == mj.mjtJoint.mjJNT_HINGE) and
-            same(model.jnt_axis, [[0, 0, 1], [0, 0, 1]]), "두 회전축 모두 +z를 향합니다.")
+            same(model.jnt_axis, [[0, 0, 1], [0, 0, 1]]), "Both hinges must turn about positive z.")
 
-    # 제어기를 시험하기 전, 관절 각도를 지정해 연결 구조만 확인합니다.
+    # Set angles directly to check the kinematic tree before testing control.
     for name, shoulder, elbow, expected_e, expected_t in [
         ("straight", 0, 0, (-.010, 0, .308), (.190, 0, .308)),
         ("elbow", 0, pi / 2, (-.010, 0, .308), (-.010, .200, .308)),
@@ -60,13 +60,13 @@ def links(model, source, pictures):
         if name == "straight":
             distance = np.linalg.norm(t[:2] - s[:2])
             print(f"horizontal reach={distance:.3f} m")
-            require(same(distance, .45), "수평 거리 0.250 + 0.200 m를 확인하세요.")
+            require(same(distance, .45), "Check the horizontal reach of 0.250 + 0.200 m.")
         require(same(e, expected_e) and same(t, expected_t),
-                "link2와 tcp의 pos를 각각의 부모 좌표계에서 확인하세요.")
+                "Check the positions of link2 and tcp in their parent frames.")
 
 
 def move(model, goals):
-    """같은 초기 상태에서 0.6초간 목표를 보간한 뒤 0.6초 더 계산합니다."""
+    """Interpolate for 0.6 s, then hold the target for another 0.6 s."""
     data = mj.MjData(model)
     count = round(.6 / model.opt.timestep)
     for step in range(1, count + 1):
@@ -84,11 +84,11 @@ def yaw(data):
 
 
 def wrist(model, source, pictures):
-    require(model.njnt == model.nu == 4, "z와 w를 만들고 구동기 두 줄의 주석을 푸세요.")
+    require(model.njnt == model.nu == 4, "Add z and w, then uncomment both actuators.")
     require(model.joint("z").type[0] == mj.mjtJoint.mjJNT_SLIDE and
             model.joint("w").type[0] == mj.mjtJoint.mjJNT_HINGE and
             same(model.joint("z").axis, [0, 0, 1]) and same(model.joint("w").axis, [0, 0, 1]),
-            "z는 수직 slide, w는 수직축 주위의 hinge입니다.")
+            "Use a vertical slide for z and a hinge about the vertical axis for w.")
     script = "solution.py" if source.stem == "solution" else "targets.py"
     targets = runpy.run_path(str(source.with_name(script)))["targets"]
     for name, a, b in [("A", -1.00, 1.50), ("B", 1.10, -1.70)]:
@@ -103,12 +103,12 @@ def wrist(model, source, pictures):
         require(same(top.ctrl, [a, b, 0, -(a + b)]) and
                 same(low.ctrl, [a, b, -.080, -(a + b)]) and
                 abs(yaw(top)) < .001 and abs(yaw(low)) < .001,
-                "targets.py에서 손목 목표가 어깨와 팔꿈치 각도 합의 반대인지 확인하세요.")
-        require(same(q - p, [0, 0, -.080], 1e-5), "높이만 80 mm 내려가는지 확인하세요.")
+                "In targets.py, set wrist yaw to the negative sum of the two arm angles.")
+        require(same(q - p, [0, 0, -.080], 1e-5), "Only the height should change by 80 mm.")
 
 
 def gap_and_center(model, data):
-    """패드의 중심 간 거리에서 두 패드의 반두께를 뺍니다."""
+    """Subtract both pad half widths from the distance between the pad centers."""
     left = data.geom("padL").xpos[1]
     right = data.geom("padR").xpos[1]
     gap = left - right - model.geom("padL").size[1] - model.geom("padR").size[1]
@@ -120,21 +120,21 @@ def gripper(model, source, pictures):
         data = mj.MjData(model)
         mj.mj_forward(model, data)
         pictures.save("start", data)
-        raise ExerciseError("오른쪽 손가락과 R 구동기를 추가하세요.")
-    require(model.njnt == model.nu == 6, "팔 4축과 손가락 2축의 연결을 확인하세요.")
+        raise ExerciseError("Add the right finger and the R actuator.")
+    require(model.njnt == model.nu == 6, "Check the four arm joints and two finger joints.")
     for name, target, reference in [("open", 0, .080), ("closed", .024, .032)]:
         data = move(model, [0, 0, 0, 0, target, target])
         gap, center = gap_and_center(model, data)
         print(f"{name}: gap={gap * 1000:.1f} mm, center={round(center * 1000, 1) + 0.0:.1f} mm")
         pictures.save(name, data)
         if not same([gap, center], [reference, 0], 1e-5):
-            raise ExerciseError("R의 시작 위치와 axis 부호를 확인하세요.",
+            raise ExerciseError("Check the initial position and axis sign of R.",
                                 expected=name == "closed" and same([gap, center], [.080, -.024], 1e-5))
-        require(same(data.qpos[4:], [target, target], 1e-5), "L과 R이 모두 목표까지 움직여야 합니다.")
+        require(same(data.qpos[4:], [target, target], 1e-5), "Both L and R must reach their targets.")
 
 
 def vertices_in_link(model, data, body_name, geom_name):
-    """컴파일러가 재정렬한 메시 정점을 링크 좌표계로 되돌려 치수를 잽니다."""
+    """Measure the compiled mesh in its link frame."""
     geom = model.geom(geom_name)
     mesh = model.mesh(int(geom.dataid[0]))
     start = int(mesh.vertadr[0])
@@ -146,15 +146,15 @@ def vertices_in_link(model, data, body_name, geom_name):
 
 
 def hole_spacing(vertices, center, scale, nominal):
-    """도면상 지름 32 mm인 두 관통 구멍의 중심을 STL 정점에서 찾습니다."""
+    """Recover the centers of the two 32 mm through holes from the STL vertices."""
     points = ((vertices - center) / scale)[:, :2]
     centers = []
     for sign in (-1, 1):
         reference = [sign * nominal * 1000 / 2, 0]
         radii = np.linalg.norm(points - reference, axis=1)
         ring = points[np.abs(radii - 16) < .05]
-        require(len(ring) >= 8, "링크의 관통 구멍을 찾지 못했습니다. STL을 확인하세요.")
-        # (x-a)² + (y-b)² = r²을 풀어 중심 (a, b)를 구합니다.
+        require(len(ring) >= 8, "Check the holes in the STL file.")
+        # Fit the circle to find its center (a, b).
         matrix = np.column_stack([2 * ring, np.ones(len(ring))])
         params = np.linalg.lstsq(matrix, (ring ** 2).sum(axis=1), rcond=None)[0]
         centers.append(params[:2] * scale[:2])
@@ -162,7 +162,7 @@ def hole_spacing(vertices, center, scale, nominal):
 
 
 def cad(model, source, pictures):
-    require(model.nmesh >= 3, "두 링크의 STL을 등록하고 외장 geom을 추가하세요.")
+    require(model.nmesh >= 3, "Register both meshes and attach their shells.")
     data = mj.MjData(model)
     specs = [
         ("arm", "upper_shell", "proximal", .250, [.332, .082, .039]),
@@ -187,12 +187,12 @@ def cad(model, source, pictures):
             if not same(center, [spacing / 2, 0, 0], .0005):
                 issues.append(shell + " pos")
             geo = model.geom(shell)
-            require(geo.bodyid[0] == model.body(body).id, "외장을 해당 링크에 넣으세요.")
+            require(geo.bodyid[0] == model.body(body).id, "Attach each shell to its own link.")
             require(geo.dataid[0] == model.mesh(mesh).id and geo.group[0] == 2,
-                    "mesh 이름과 외장용 class를 확인하세요.")
+                    "Check the mesh names and the cover class.")
         pictures.save(name, data)
     if issues:
-        raise ExerciseError(", ".join(dict.fromkeys(issues)) + " 확인",
+        raise ExerciseError(", ".join(dict.fromkeys(issues)) + " need attention",
                             expected=set(issues) == {"proximal scale", "lower_shell pos"})
     print("rotated: both shells aligned")
 
@@ -218,14 +218,14 @@ def contact(model, source, pictures):
     pictures.save("visual", data)
     pictures.save("collision", data, collision=True)
     if opened:
-        raise ExerciseError("guard_shell의 contype, conaffinity, density를 확인하세요.",
+        raise ExerciseError("Check contype, conaffinity and density on guard_shell.",
                             expected=opened == {"guard_shell"} and actual > original)
-    require(same(actual, original), "외장의 density를 0으로 설정하세요.")
+    require(same(actual, original), "Set the shell density to zero.")
     guard = model.geom("guard_shell")
     require(guard.contype[0] == guard.conaffinity[0] == 0,
-            "guard_shell은 접촉 검사에서 제외해야 합니다.")
+            "Exclude guard_shell from contacts.")
 
-    # 닫는 동안 위치를 1 mm씩 지정합니다. 중력, 접촉력, 파지 성공을 다루는 시험은 아닙니다.
+    # Test one millimeter at a time. This checks geometry only.
     for mm in range(1, 25):
         for joint in ("L", "R"):
             data.joint(joint).qpos[0] = mm / 1000
@@ -234,9 +234,9 @@ def contact(model, source, pictures):
         if pads:
             print(f"first contact at {mm} mm per finger: payload touches " + ", ".join(sorted(pads)))
             pictures.save("closed", data, collision=True)
-            require(pads == {"padL", "padR"} and mm in (20, 21), "두 패드의 위치와 크기를 확인하세요.")
+            require(pads == {"padL", "padR"} and mm in (20, 21), "Check both pad positions and sizes.")
             return
-    raise ExerciseError("padL, padR의 box와 접촉 설정을 확인하세요.")
+    raise ExerciseError("Check the boxes and contact settings for padL and padR.")
 
 
 def import_model(source, keep):
@@ -255,21 +255,21 @@ def urdf(model, source, pictures):
         mj.mj_saveLastXML(str(pictures.output / (mode + ".xml")), converted)
         print(f"{mode}: njnt={converted.njnt}, ngeom={converted.ngeom}, nu={converted.nu}")
         require((converted.njnt, converted.ngeom, converted.nu) == (1, count, 0),
-                "one-link.urdf와 discardvisual 설정을 확인하세요.")
+                "Check one-link.urdf and discardvisual.")
     print(f"edited: njnt={model.njnt}, ngeom={model.ngeom}, nu={model.nu}")
     data = mj.MjData(model)
     mj.mj_forward(model, data)
     pictures.save("start", data)
-    require(model.nu == 1, "first.xml의 actuator 안에 position 구동기를 추가하세요.")
+    require(model.nu == 1, "Add a position actuator inside actuator in first.xml.")
     require(model.njnt == 1 and model.ngeom == 2 and
             model.actuator_trnid[0, 0] == model.joint("shoulder").id,
-            "외장과 충돌 형상을 유지하고 구동기를 shoulder에 연결하세요.")
+            "Keep both geometries and connect the actuator to shoulder.")
     data.ctrl[0] = .60
     mj.mj_step(model, data, nstep=round(1.0 / model.opt.timestep))
     mj.mj_forward(model, data)
     print(f"target=0.60 rad, actual={data.qpos[0]:.4f} rad, time={data.time:.3f} s")
     pictures.save("moved", data)
-    require(abs(data.qpos[0] - .60) <= .01, "구동기의 kp, kv를 확인하세요.")
+    require(abs(data.qpos[0] - .60) <= .01, "Check kp and kv.")
 
 
 LESSONS = {"links": links, "wrist": wrist, "gripper": gripper,

@@ -1,4 +1,4 @@
-"""평행 집게의 U자 보호 덮개를 mm 단위의 이진 STL로 만듭니다."""
+"""Build a U-shaped guard as a binary STL in millimeters."""
 
 import struct
 from pathlib import Path
@@ -6,7 +6,7 @@ import numpy as np
 
 
 def make_guard(output):
-    # y-z 평면의 ㄷ자 단면을 x축으로 24 mm 돌출합니다.
+    # Extrude the U-shaped cross section by 24 mm along x.
     outline = [(-66, -61), (-59, -61), (-59, 17), (59, 17),
                (59, -61), (66, -61), (66, 24), (-66, 24)]
     points = np.array([(x, y, z) for x in (-12, 12) for y, z in outline], dtype=float)

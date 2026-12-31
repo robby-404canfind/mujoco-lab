@@ -2,14 +2,14 @@
 
 [Course exercises](https://aidenrobotics.notion.site/mujoco-basic) · [Ubuntu setup](docs/ubuntu.md) · [Project layout](docs/project.md) · [Part 1](part01/README.md)
 
-Start with one joint. Set its target, watch it move, then open the model and run the same experiment from Python. This English edition covers the first lessons of Part 1. The Part 2 project files are included for later use. Their extended instructions are still in Korean.
+Start with one joint. Set its target, watch it move, then open the model and run the same experiment from Python. Next, assemble a SCARA robot arm in [Part 2](part02/README.md).
 
 ## Start the lab
 
 On Ubuntu 26.04 LTS, follow the [Docker installation steps](docs/ubuntu.md). Run the following commands from a folder where you want to keep your work.
 
 ```bash
-git clone --branch en-v1.0.0 https://github.com/robby-404canfind/mujoco-lab.git
+git clone --branch en-v1.1.0 https://github.com/robby-404canfind/mujoco-lab.git
 cd mujoco-lab
 docker compose up -d --build
 docker compose ps

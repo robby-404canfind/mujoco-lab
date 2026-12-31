@@ -23,18 +23,18 @@
           <joint name="w" type="hinge" axis="0 0 1"/>
           <include file="../scene/cad-tool.xml"/>
           <site name="tcp" pos="0 0 -.041" size=".006" material="orange"/>
-          <!-- U자 외장의 빈 공간과 질량을 확인합니다. -->
+          <!-- Inspect clearance and mass for a U-shaped cover. -->
           <geom name="guard_shell" type="mesh" mesh="guard" group="2" material="teal"/>
           <body name="left" pos="0 .046 -.041">
             <joint name="L" type="slide" axis="0 -1 0" range="0 .035"/>
-            <!-- TODO L 패드의 충돌용 box를 추가하세요. -->
+            <!-- TODO Add a collision box for the L pad. -->
             <geom class="cover" type="box" size=".016 .006 .018" material="dark"/>
             <inertial pos="0 0 0" mass=".040" diaginertia=".000005 .000008 .000004"/>
             <geom class="cover" type="box" pos="0 .006 .004" size=".015 .004 .021" material="silver"/>
           </body>
           <body name="right" pos="0 -.046 -.041">
             <joint name="R" type="slide" axis="0 1 0" range="0 .035"/>
-            <!-- TODO R 패드의 충돌용 box를 추가하세요. -->
+            <!-- TODO Add a collision box for the R pad. -->
             <geom class="cover" type="box" size=".016 .006 .018" material="dark"/>
             <inertial pos="0 0 0" mass=".040" diaginertia=".000005 .000008 .000004"/>
             <geom class="cover" type="box" pos="0 -.006 .004" size=".015 .004 .021" material="silver"/>

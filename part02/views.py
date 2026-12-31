@@ -1,4 +1,4 @@
-"""MuJoCo가 계산한 각 장면을 PNG로 저장하는 제공 코드입니다."""
+"""Save each MuJoCo view as a PNG."""
 
 import os
 from tempfile import NamedTemporaryFile
@@ -66,17 +66,17 @@ class Pictures:
         flags.sitegroup[:] = int(self.exercise == "links")
         original = self.model.geom_group.copy()
         if self.exercise in ("gripper", "contact"):
-            # 손가락 뒤로 멀리 보이는 고정 받침대만 숨깁니다.
+            # Hide the fixed support behind the fingers.
             mask = (self.model.geom_bodyid == 0) & (original == 2)
             self.model.geom_group[mask] = 4
         if collision:
-            # 잘못 연결된 외장도 실제로 충돌하면 굵은 볼록 형상으로 보입니다.
+            # Draw the hull if a decorative shell participates in collisions.
             guard = self.model.geom("guard_shell")
             if guard.contype[0] or guard.conaffinity[0]:
                 guard.group[0] = 3
             flags.flags[mj.mjtVisFlag.mjVIS_CONVEXHULL] = True
         if self.exercise == "cad" and self.model.nmesh > 1:
-            # mm를 그대로 읽은 외장은 화면보다 훨씬 큽니다. 둘째 링크의 원점만 비교합니다.
+            # Hide the oversized first shell so the second origin is visible.
             if self.model.mesh_scale[self.model.mesh("proximal").id, 0] > .01:
                 self.model.geom("upper_shell").group[0] = 4
         try:
@@ -85,13 +85,13 @@ class Pictures:
             self.model.geom_group[:] = original
 
         if self.exercise == "wrist":
-            # 기준 부품은 화면에만 표시합니다. 긴 변은 작업대의 y축과 평행합니다.
+            # Draw a reference part with its long side parallel to the table y axis.
             x, y, _ = data.site("tcp").xpos
             self.marker(mj.mjtGeom.mjGEOM_BOX, [.046, .065, .006], [x, y, .006], [.10, .17, .23])
             self.marker(mj.mjtGeom.mjGEOM_BOX, [.023, .033, .013], [x, y, .025], [1, .32, .02])
             self.marker(mj.mjtGeom.mjGEOM_BOX, [.003, .059, .001], [x+.039, y, .013], [1, .56, .09])
         elif self.exercise == "urdf":
-            # 두 참조점과 배경은 변환된 모델의 ngeom에 포함되지 않습니다.
+            # Both markers and the backdrop are outside the imported model.
             self.marker(mj.mjtGeom.mjGEOM_BOX, [2, 2, .01], [0, 0, -.01], [.145, .215, .285])
             self.marker(mj.mjtGeom.mjGEOM_CYLINDER, [.035, .109, 0], [0, 0, .109], [.50, .60, .70])
             tip = data.body("arm").xpos + .25 * data.body("arm").xmat.reshape(3, 3)[:, 0]
@@ -110,7 +110,7 @@ class Pictures:
 
 
     def marker(self, shape, size, position, color):
-        """참조 도형을 물리 모델에 추가하지 않고 화면에 그립니다."""
+        """Draw the reference shapes without changing the physics model."""
         scene = self.renderer.scene
         geom = scene.geoms[scene.ngeom]
         mj.mjv_initGeom(geom, shape, np.asarray(size, dtype=float),

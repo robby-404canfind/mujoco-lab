@@ -1,4 +1,4 @@
-"""Part 2 각 장의 시작 파일, 독립 완성본, 오류 예제를 확인합니다."""
+"""Check the student files, reference solutions and fault examples."""
 
 import argparse
 from pathlib import Path
@@ -13,11 +13,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lesson", choices=LESSONS)
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--solution", action="store_true", help="제공된 완성본 실행")
-    group.add_argument("--fault", action="store_true", help="오류 예제 실행")
-    parser.add_argument("--no-images", action="store_true", help="그림 없이 수치만 검사")
+    group.add_argument("--solution", action="store_true", help="Run the reference solution")
+    group.add_argument("--fault", action="store_true", help="Run the fault example")
+    parser.add_argument("--no-images", action="store_true", help="Check numbers only")
     parser.add_argument("--out", type=Path, default=Path("/runs/part02"),
-                        help="결과 폴더. 기본값은 /runs/part02")
+                        help="Output directory (default /runs/part02)")
     args = parser.parse_args()
 
     folder = Path(__file__).resolve().parent / args.lesson
@@ -27,7 +27,7 @@ def main():
     if args.fault:
         selected = "fault"
         if not (folder / "fault.xml").exists():
-            parser.error("--fault는 gripper, cad, contact에서만 사용합니다.")
+            parser.error("Use --fault with gripper, cad or contact.")
 
     source = folder / (selected + ".xml")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -37,14 +37,14 @@ def main():
         with Pictures(model, args.out, args.lesson + mode, not args.no_images) as images:
             LESSONS[args.lesson](model, source, images)
         if args.fault:
-            raise ExerciseError("오류 예제에서 예상한 문제가 나타나지 않았습니다.")
+            raise ExerciseError("The expected fault was missing.")
     except ExerciseError as error:
         if args.fault and error.expected:
-            print("오류 재현:", error)
+            print("Fault reproduced:", error)
             return
-        raise SystemExit(f"확인 필요 ({args.lesson}/{source.name}): {error}") from None
+        raise SystemExit(f"Check {args.lesson}/{source.name} — {error}") from None
     except (NotImplementedError, SyntaxError, KeyError, ValueError, TypeError) as error:
-        raise SystemExit(f"수정할 파일과 이름을 확인하세요. {error}") from None
+        raise SystemExit(f"Check your file and object names. {error}") from None
     print("PASS", args.lesson)
 
 

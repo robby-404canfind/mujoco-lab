@@ -1,5 +1,5 @@
 <mujocoinclude>
-  <!-- 모든 길이는 m, 각도는 rad입니다. group 2는 외장, group 3은 충돌 형상입니다. -->
+  <!-- Meters and radians. Group 2 shows covers and group 3 shows collisions. -->
   <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="20"/>
   <statistic center="-0.06 0 0.16" extent="1"/>
   <visual>

@@ -2,19 +2,19 @@
   <compiler angle="radian" meshdir="../parts"/>
   <include file="../scene/stage.xml"/>
   <asset>
-    <!-- TODO 1. proximal.stl과 distal.stl을 m 단위로 등록하세요. -->
+    <!-- TODO 1. Register proximal.stl and distal.stl in meters. -->
     <mesh name="head" file="head.stl" scale=".001 .001 .001"/>
   </asset>
   <worldbody>
     <body name="arm" pos="-.260 0 .265">
       <joint name="shoulder" type="hinge" axis="0 0 1"/>
       <geom type="box" pos=".125 0 0" size=".147 .037 .019" mass=".85" group="3" material="teal"/>
-      <!-- TODO 2. 첫 링크의 외장을 어깨 기준으로 배치하세요. -->
+      <!-- TODO 2. Place the first shell in the shoulder frame. -->
       <include file="../scene/shoulder-cap.xml"/>
       <body name="link2" pos=".250 0 .043">
         <joint name="elbow" type="hinge" axis="0 0 1"/>
         <geom type="box" pos=".100 0 0" size=".119 .035 .020" mass=".55" group="3" material="teal"/>
-        <!-- TODO 3. 두 번째 외장을 팔꿈치 기준으로 배치하세요. -->
+        <!-- TODO 3. Place the second shell in the elbow frame. -->
         <include file="../scene/elbow-cap.xml"/>
         <body name="wrist" pos=".200 0 -.143">
           <joint name="z" type="slide" axis="0 0 1" range="-.12 .005"/>

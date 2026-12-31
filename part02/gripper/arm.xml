@@ -18,7 +18,7 @@
             <geom name="padL" type="box" size=".016 .006 .018" mass=".040" material="dark"/>
             <geom class="cover" type="box" pos="0 .006 .004" size=".015 .004 .021" material="silver"/>
           </body>
-          <!-- TODO 1. left를 참고해 반대편 손가락을 만드세요. -->
+          <!-- TODO 1. Mirror the left finger. -->
         </body>
       </body>
     </body>
@@ -29,6 +29,6 @@
     <position joint="z" kp="7000" kv="110"/>
     <position joint="w" kp="20" kv="1"/>
     <position joint="L" kp="1400" kv="13" forcerange="-3 3"/>
-    <!-- TODO 2. 오른쪽 구동기를 R에 연결하세요. -->
+    <!-- TODO 2. Connect the right actuator to R. -->
   </actuator>
 </mujoco>

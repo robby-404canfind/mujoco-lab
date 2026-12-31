@@ -23,7 +23,7 @@
           <joint name="w" type="hinge" axis="0 0 1"/>
           <include file="../scene/cad-tool.xml"/>
           <site name="tcp" pos="0 0 -.041" size=".006" material="orange"/>
-          <!-- U자 외장의 빈 공간과 질량을 확인합니다. -->
+          <!-- Inspect clearance and mass for a U-shaped cover. -->
           <geom name="guard_shell" type="mesh" mesh="guard" group="2" material="teal"
                 contype="0" conaffinity="0" density="0"/>
           <body name="left" pos="0 .046 -.041">

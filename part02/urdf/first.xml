@@ -10,6 +10,6 @@
     </body>
   </worldbody>
   <actuator>
-    <!-- TODO shoulder에 position 구동기를 연결하세요. -->
+    <!-- TODO Connect a position actuator to shoulder. -->
   </actuator>
 </mujoco>

@@ -1,4 +1,4 @@
-"""교재와 함께 제공한 예제를 확인합니다. 학생이 채울 repeat.py는 건드리지 않습니다."""
+"""Part 1 checks using the supplied references."""
 
 from pathlib import Path
 import subprocess
