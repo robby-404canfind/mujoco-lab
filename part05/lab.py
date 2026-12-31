@@ -4,7 +4,7 @@ import argparse
 import csv
 import json
 import os
-import sys
+from runpy import run_path
 import time
 from importlib import import_module
 from pathlib import Path
@@ -35,11 +35,10 @@ def save(path, header, rows):
 
 
 def verify():
-    sys.path.insert(0, str(ROOT.parent / "part03" / "ramp"))
-    import fetch
-
-    for item in fetch.files.items():
-        fetch.check(item)
+    # Keep the ramp's scene.py out of the import path for student modules.
+    fetch = run_path(str(ROOT.parent / "part03" / "ramp" / "fetch.py"))
+    for item in fetch["files"].items():
+        fetch["check"](item)
 
 
 def renderer(m, key):

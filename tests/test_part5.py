@@ -6,6 +6,26 @@ from part05.plan import plan, ST, EDGE
 
 
 class TestGait(unittest.TestCase):
+    def test_import_path(self):
+        import subprocess
+        import sys
+        root = Path(__file__).resolve().parents[1] / "part05"
+        subprocess.run(
+            [sys.executable, "-c", """
+import lab, sys
+before = list(sys.path)
+try:
+    lab.verify()
+except SystemExit as err:
+    if "Missing or changed" not in str(err):
+        raise
+import scene
+assert sys.path == before
+assert scene.cases
+assert lab.Path(scene.__file__).resolve() == lab.ROOT / "scene.py"
+"""], cwd=root, check=True
+        )
+
     def test_reference(self):
         a = np.loadtxt(
             Path(__file__).resolve().parents[1] / "part05/reference/cem12.csv",
