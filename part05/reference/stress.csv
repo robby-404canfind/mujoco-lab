@@ -1,0 +1,14 @@
+test,setting,x_m,top_samples,non_foot,pass
+offset_mm,-40.0,2.1497,250,RR_calf,False
+offset_mm,-20.0,2.1322,250,RR_calf,False
+offset_mm,-10.0,2.1221,250,RR_calf,False
+offset_mm,-5.0,2.118,250,,True
+offset_mm,0.0,2.1108,250,,True
+offset_mm,5.0,2.0989,250,,True
+offset_mm,10.0,2.0924,250,,True
+offset_mm,20.0,2.0791,250,RL_calf,False
+offset_mm,40.0,2.0643,250,FR_calf RL_calf,False
+friction,0.8,2.1108,250,,True
+friction,0.4,2.2167,250,RL_calf RR_calf,False
+friction,0.2,0.127,0,FL_calf FL_hip FL_thigh FR_hip RL_calf RL_hip RL_thigh RR_hip base,False
+friction,0.08,-0.2545,0,FL_hip FL_thigh FR_hip RL_calf RL_hip RL_thigh RR_hip base,False
