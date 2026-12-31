@@ -1,0 +1,8 @@
+[
+  {"phase": "ready", "seconds": 0.8, "vx": 0.0, "vy": 0.0, "yaw_rate": 0.0},
+  {"phase": "forward", "seconds": 4.2, "vx": 0.85, "vy": 0.0, "yaw_rate": 0.0},
+  {"phase": "turn", "seconds": 11.0, "vx": 0.45, "vy": 0.0, "yaw_rate": 0.2},
+  {"phase": "forward", "seconds": 3.0, "vx": 0.8, "vy": 0.0, "yaw_rate": 0.0},
+  {"phase": "side", "seconds": 3.0, "vx": 0.0, "vy": -0.28, "yaw_rate": 0.0},
+  {"phase": "stop", "seconds": 2.0, "vx": 0.0, "vy": 0.0, "yaw_rate": 0.0}
+]

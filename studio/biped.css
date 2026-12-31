@@ -1,0 +1,10 @@
+main{width:min(92vw,175vh)}article img,article canvas{aspect-ratio:16/9}
+h1{font-size:1.58em}h2{font-size:1em}h2 span{color:#126951}.line{font-size:.95em;font-weight:580}
+.line.bad{color:#9a3817;background:#fff3eb}article a{display:inline-block}
+.loads span:first-child{color:#065e54;background:#d5f6ed}
+.loads span:last-child{color:#893b10;background:#fff0d7}
+#route .loads span{color:#134765;background:#e1eef7}
+footer{gap:10px}#play{min-width:92px}footer button{padding:.37em .51em}
+@media(max-width:1000px){main{width:94vw}article{width:100%}}
+aside{display:flex;gap:6px}button.active{background:#b6f0dc}
+article{position:relative}article canvas.map{position:absolute;top:12%;left:2%;width:26%;aspect-ratio:280/162;border-radius:7px;box-shadow:0 1px 8px #0c23404a}

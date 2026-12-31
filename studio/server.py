@@ -18,6 +18,7 @@ FILES = {"/part02/":("gallery.html","text/html"),"/part02":("gallery.html","text
 FILES.update({"/part03/": ("contact.html", "text/html"), "/contact.css": ("contact.css", "text/css"), "/contact.js": ("contact.js", "text/javascript")})
 FILES.update({"/part04/": ("vision.html", "text/html"), "/vision.css": ("vision.css", "text/css"), "/vision.js": ("vision.js", "text/javascript")})
 FILES.update({"/part05/": ("gait.html", "text/html"), "/gait.css": ("gait.css", "text/css"), "/gait.js": ("gait.js", "text/javascript")})
+FILES.update({"/part06/": ("biped.html", "text/html"), "/biped.css": ("biped.css", "text/css"), "/biped.js": ("biped.js", "text/javascript")})
 lab = Lab()
 # All MuJoCo OpenGL context operations must use the same thread.
 worker = ThreadPoolExecutor(max_workers=1)
@@ -80,6 +81,12 @@ class Handler(BaseHTTPRequestHandler):
             file = (root / path[8:]).resolve()
             if root in file.parents and file.is_file():
                 mime = {".jpg":"image/jpeg",".png":"image/png",".json":"application/json",".csv":"text/csv"}
+                return self.reply(file.read_bytes(), mime[file.suffix])
+        if re.fullmatch(r"/part06/(loads|balance|route|curb|stairs|high|starts|report)/[a-z]+(?:[.]csv|[.]json|[.]mp4|-[0-9]+[.]jpg)", path):
+            root = (Path(os.environ.get("LAB_RUNS", "/runs")) / "part06").resolve()
+            file = (root / path[8:]).resolve()
+            if root in file.parents and file.is_file():
+                mime = {".jpg":"image/jpeg",".json":"application/json",".csv":"text/csv",".mp4":"video/mp4"}
                 return self.reply(file.read_bytes(), mime[file.suffix])
         if path == "/health":
             return self.reply({"ok":True})

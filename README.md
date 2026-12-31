@@ -2,15 +2,15 @@
 
 [Course exercises](https://aidenrobotics.notion.site/mujoco-basic) · [Ubuntu setup](docs/ubuntu.md) · [Project layout](docs/project.md) · [Part 1](part01/README.md)
 
-Start with one joint. Set its target, watch it move, then open the model and run the same experiment from Python. Next, assemble a SCARA robot arm in [Part 2](part02/README.md). Explore torque and contact in [Part 3](part03/README.md). Build the camera-guided station in [Part 4](part04/README.md). Walk, climb and assess the Go2 in [Part 5](part05/README.md).
+Start with one joint. Set its target, watch it move, then open the model and run the same experiment from Python. Next, assemble a SCARA robot arm in [Part 2](part02/README.md). Explore torque and contact in [Part 3](part03/README.md). Build the camera-guided station in [Part 4](part04/README.md). Walk, climb and assess the Go2 in [Part 5](part05/README.md). Explore G1 balance, policy inference and stairs in [Part 6](part06/README.md).
 
 ## Start the lab
 
 On Ubuntu 26.04 LTS, follow the [Docker installation steps](docs/ubuntu.md). Run the following commands from a folder where you want to keep your work.
 
 ```bash
-git clone --branch en-v1.4.2 https://github.com/robby-404canfind/mujoco-lab.git mujoco-gait
-cd mujoco-gait
+git clone --branch en-v1.5.0 https://github.com/robby-404canfind/mujoco-lab.git mujoco-biped
+cd mujoco-biped
 docker compose up -d --build
 docker compose ps
 ```
