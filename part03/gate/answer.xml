@@ -1,0 +1,4 @@
+<sensor>
+  <touch name="left_force" site="zoneL"/>
+  <touch name="right_force" site="zoneR"/>
+</sensor>

@@ -1,7 +1,7 @@
 """Serve a single local MuJoCo viewer. No arbitrary files, commands or user code."""
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import json
+import json, os, re
 from pathlib import Path
 import platform
 import traceback
@@ -15,6 +15,7 @@ UI = Path(__file__).resolve().parent
 FILES = {"/part02/":("gallery.html","text/html"),"/part02":("gallery.html","text/html"),
          "/gallery.js":("gallery.js","text/javascript"),"/":("index.html","text/html"),"/ui.js":("ui.js","text/javascript"),
          "/style.css":("style.css","text/css")}
+FILES.update({"/part03/": ("contact.html", "text/html"), "/contact.css": ("contact.css", "text/css"), "/contact.js": ("contact.js", "text/javascript")})
 lab = Lab()
 # All MuJoCo OpenGL context operations must use the same thread.
 worker = ThreadPoolExecutor(max_workers=1)
@@ -61,6 +62,11 @@ class Handler(BaseHTTPRequestHandler):
             if gallery.valid(name):
                 return self.reply((gallery.RESULTS / name).read_bytes(), "image/png")
             return self.reply({}, status=404)
+        if re.fullmatch(r"/part03/(axis|transfer|ramp|gate)/(data[.]json|[A-Za-z]+(?:[.]csv|-[0-9]+[.]jpg))", path):
+            root = (Path(os.environ.get("LAB_RUNS", "/runs")) / "part03").resolve()
+            file = (root / path[8:]).resolve()
+            if root in file.parents and file.is_file():
+                return self.reply(file.read_bytes(), {".jpg":"image/jpeg",".json":"application/json",".csv":"text/csv"}[file.suffix])
         if path == "/health":
             return self.reply({"ok":True})
         if path == "/config":
